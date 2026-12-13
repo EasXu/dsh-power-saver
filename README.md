@@ -37,6 +37,7 @@ Long jobs often run before bed or while you are away. You do not want to keep wa
 ## Requirements
 
 - DSH with the `sidebar.footer.action` slot (current Desktop and Web builds).
+- DSH 0.3.0-rc.1 or newer for authenticated route peers; older releases use the plugin's fallback loopback/Origin check.
 - Windows 10/11 for the primary use case. macOS and Linux use best-effort system commands:
   - Windows: `shutdown.exe /s`, `shutdown.exe /h`, `rundll32 user32.dll,LockWorkStation`
   - macOS: `osascript`, `pmset`

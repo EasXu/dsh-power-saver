@@ -687,11 +687,20 @@ export function apply(ctx) {
   }), 'power-saver: agent disposal')
 
   /** Answer one settings request. */
-  async function handle(req, res) {
-    const rejection = rejectionFor(req, ctx.get('connection'))
-    if (rejection !== undefined) {
-      sendJson(res, rejection, { ok: false, error: '请求未通过本机信任检查' })
-      return
+  async function handle(req, res, peer) {
+    if (peer !== undefined) {
+      // DSH already authenticated this route and handed us its Peer; use that
+      // verdict instead of running a second, older trust check behind it.
+      if (peer.principal?.kind !== 'owner') {
+        sendJson(res, 403, { ok: false, error: '请求未通过本机信任检查' })
+        return
+      }
+    } else {
+      const rejection = rejectionFor(req, ctx.get('connection'))
+      if (rejection !== undefined) {
+        sendJson(res, rejection, { ok: false, error: '请求未通过本机信任检查' })
+        return
+      }
     }
     let pathname
     try {
@@ -745,6 +754,7 @@ export function apply(ctx) {
   ctx.effect(() => ctx.webServer.register({
     kind: 'prefix',
     path: ROUTE_PREFIX,
+    auth: 'required',
     handler: handle,
   }), 'power-saver: routes')
 

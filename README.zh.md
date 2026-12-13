@@ -37,6 +37,7 @@
 ## 要求
 
 - 带 `sidebar.footer.action` 槽位的 DSH 版本（当前 Desktop 与 Web 构建）。
+- 推荐 DSH 0.3.0-rc.1 或更新版本（使用鉴权后的 Peer）；旧版本会回退到插件自带的回环/Origin 检查。
 - 主要面向 Windows 10/11；macOS 和 Linux 使用尽力而为的系统命令：
   - Windows：`shutdown.exe /s`、`shutdown.exe /h`、`rundll32 user32.dll,LockWorkStation`
   - macOS：`osascript`、`pmset`
