@@ -245,11 +245,10 @@ window.__ModuleLoader__.load({
 .psb-control > :only-child{grid-column:3}
 .psb-control > :only-child:not(.psb-switch){width:100%}
 .psb-control > .psb-switch{justify-self:end}
-.psb-selectField{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-width:0;height:30px;padding:0 3px;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);font-family:inherit;font-size:12.5px;cursor:pointer;box-sizing:border-box}
+.psb-selectField{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-width:0;height:30px;padding:0 6px;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);font-family:inherit;font-size:12.5px;cursor:pointer;box-sizing:border-box}
 .psb-selectField:hover:not(:disabled){border-color:var(--dsw-alias-border-l2)}
 .psb-selectField:disabled{opacity:.5;cursor:default}
 .psb-selectValue{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
-.psb-selectChevron{position:absolute;right:3px;top:50%;transform:translateY(-50%);flex:none;width:8px;height:8px;color:var(--dsw-alias-label-secondary);pointer-events:none}
 .psb-menu{position:fixed;z-index:50;padding:2px;border:1px solid var(--dsw-alias-border-l1);border-radius:10px;background:var(--dsw-specific-menu,var(--dsw-alias-bg-overlay));box-shadow:0 12px 30px color-mix(in srgb,var(--dsw-alias-label-primary) 20%,transparent);box-sizing:border-box}
 .psb-menuItem{display:flex;align-items:center;justify-content:flex-start;gap:4px;width:100%;height:30px;padding:0 3px;border:none;border-radius:6px;background:transparent;color:var(--dsw-alias-label-primary);font-family:inherit;font-size:12.5px;text-align:left;cursor:pointer}
 .psb-menuItem:hover,.psb-menuItem:focus-visible{outline:none;background:var(--dsw-alias-interactive-bg-hover,var(--dsw-alias-bg-layer-2))}
@@ -421,12 +420,6 @@ window.__ModuleLoader__.load({
     function CloseIcon() {
       return h('svg', { width: 14, height: 14, viewBox: '0 0 24 24', fill: 'none', 'aria-hidden': true },
         h('path', { d: 'M6 6l12 12M18 6L6 18', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' }))
-    }
-
-    /** Chevron for the custom action menu. */
-    function ChevronIcon() {
-      return h('svg', { width: 12, height: 12, viewBox: '0 0 24 24', fill: 'none', 'aria-hidden': true, className: 'psb-selectChevron' },
-        h('path', { d: 'M6 9l6 6 6-6', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }))
     }
 
     /** Pad a clock part. */
@@ -995,8 +988,7 @@ window.__ModuleLoader__.load({
                     openActionMenu(event)
                   },
                 },
-                h('span', { className: 'psb-selectValue' }, t(`action.${draft?.action ?? 'shutdown'}`)),
-                h(ChevronIcon))),
+                h('span', { className: 'psb-selectValue' }, t(`action.${draft?.action ?? 'shutdown'}`)))),
               h(Row, { label: t('section.idle') },
                 h('div', { className: 'psb-field' },
                   h('input', {

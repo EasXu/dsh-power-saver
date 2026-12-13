@@ -2,6 +2,10 @@ English | [简体中文](CHANGELOG.zh.md)
 
 # Changelog
 
+## 0.4.2 — 2026-12-13
+
+- Removed the chevron from the action field so its label is centred without an asymmetric left/right offset.
+
 ## 0.4.1 — 2026-12-13
 
 - The idle unit is now `分` (English `min`). The numeric input width follows its digits, so the number and unit stay centred together in both fields.
