@@ -88,7 +88,7 @@ window.__ModuleLoader__.load({
       'time.done': '完成',
       'time.none': '未设置',
       'section.countJobs': '统计后台任务',
-      'unit.minute': '分钟',
+      'unit.minute': '分',
       'unit.second': '秒',
       'save': '保存设置',
       'saving': '保存中…',
@@ -257,7 +257,7 @@ window.__ModuleLoader__.load({
 .psb-menuLabel{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .psb-field{display:flex;align-items:center;justify-content:center;gap:2px;width:100%;min-width:0;height:30px;padding:0 5px;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-layer-2);box-sizing:border-box;overflow:hidden}
 .psb-field:focus-within{border-color:var(--dsw-alias-brand-primary)}
-.psb-fieldInput{flex:none;width:4ch;height:100%;padding:0;border:none;background:transparent;color:var(--dsw-alias-label-primary);font-family:inherit;font-size:12.5px;font-variant-numeric:tabular-nums;outline:none;text-align:right}
+.psb-fieldInput{flex:none;width:auto;min-width:1ch;height:100%;padding:0;border:none;background:transparent;color:var(--dsw-alias-label-primary);font-family:inherit;font-size:12.5px;font-variant-numeric:tabular-nums;outline:none;text-align:right}
 .psb-fieldUnit{flex:none;font-size:11.5px;color:var(--dsw-alias-label-secondary)}
 .psb-timeField{display:inline-flex;align-items:center;justify-content:center;width:100%;min-width:0;height:30px;padding:0 6px;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);font-family:inherit;font-size:13px;font-variant-numeric:tabular-nums;cursor:pointer;box-sizing:border-box}
 .psb-timeField:hover:not(:disabled){border-color:var(--dsw-alias-border-l2)}
@@ -1001,6 +1001,7 @@ window.__ModuleLoader__.load({
                 h('div', { className: 'psb-field' },
                   h('input', {
                     className: 'psb-fieldInput', type: 'text', inputMode: 'numeric', pattern: '[0-9]*', maxLength: 4,
+                    style: { width: `calc(${Math.max(1, String(draft?.idleMinutes ?? 10).length)}ch + 1px)` },
                     'aria-label': t('section.idle'),
                     value: draft?.idleMinutes ?? 10, disabled: busy || draft === null,
                     onChange: event => editNumeric(event, 0, 720, value => edit('idleMinutes', value)),
@@ -1010,6 +1011,7 @@ window.__ModuleLoader__.load({
                 h('div', { className: 'psb-field' },
                   h('input', {
                     className: 'psb-fieldInput', type: 'text', inputMode: 'numeric', pattern: '[0-9]*', maxLength: 4,
+                    style: { width: `calc(${Math.max(1, String(draft?.countdownSeconds ?? 60).length)}ch + 1px)` },
                     'aria-label': t('section.countdown'),
                     value: draft?.countdownSeconds ?? 60, disabled: busy || draft === null,
                     onChange: event => editNumeric(event, 0, 1800, value => edit('countdownSeconds', value)),

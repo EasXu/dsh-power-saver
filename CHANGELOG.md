@@ -2,6 +2,10 @@ English | [简体中文](CHANGELOG.zh.md)
 
 # Changelog
 
+## 0.4.1 — 2026-12-13
+
+- The idle unit is now `分` (English `min`). The numeric input width follows its digits, so the number and unit stay centred together in both fields.
+
 ## 0.4.0 — 2026-12-13
 
 - DSH 0.3.0-rc.1 compatibility: the Host route now registers with `auth: 'required'` and uses the authenticated owner Peer DSH passes in, instead of re-running the plugin's old local trust fence behind the web server. Remote (non-owner) peers are refused; older DSH builds fall back to the previous check.
