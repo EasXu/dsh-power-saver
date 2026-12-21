@@ -37,7 +37,7 @@ Long jobs often run before bed or while you are away. You do not want to keep wa
 ## Requirements
 
 - DSH with the `sidebar.footer.action` slot (current Desktop and Web builds).
-- DSH 0.3.0-rc.1 or newer for authenticated route peers; older releases use the plugin's fallback loopback/Origin check.
+- DSH 0.3.0-rc.1 or newer (`engines.dsh: ^0.3.0-rc.1`).
 - Windows 10/11 for the primary use case. macOS and Linux use best-effort system commands:
   - Windows: `shutdown.exe /s`, `shutdown.exe /h`, `rundll32 user32.dll,LockWorkStation`
   - macOS: `osascript`, `pmset`
@@ -113,7 +113,7 @@ When an active window is set, it is a hard boundary rather than a final check:
 - Shut down force-closes other applications, including unsaved work in them.
 - Hibernation requires it to be enabled by the OS. On macOS the "hibernate" entry maps to `pmset sleepnow` and "lock" to display sleep, because those are the closest native commands.
 - Outside the active window nothing is detected or timed. A run already in progress when the window begins is not counted; a countdown is cancelled when the window ends.
-- The plugin is enabled or DSH starts while a run is already in progress: that run is not counted unless it starts a new turn inside the window.
+- If DSH starts while a run is already in progress, that run is not counted unless it starts a new turn inside the window. If you turn the plugin on while work is already running inside the active window, that work is counted.
 
 ## Development
 

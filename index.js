@@ -564,6 +564,7 @@ export function createEngine(ctx, options = {}) {
     if (errors.length > 0) return { ok: false, errors }
     if (Object.keys(clean).length === 0) return { ok: false, errors: ['没有需要保存的字段'] }
     const previousAction = settings.action
+    const wasEnabled = settings.enabled
     const next = { ...settings, ...clean }
     try {
       save(next)
@@ -575,6 +576,15 @@ export function createEngine(ctx, options = {}) {
       armed = false
       idleSince = null
       countdown = null
+    } else if (!wasEnabled) {
+      // Explicitly turning the feature on adopts work that is already running
+      // inside the active window; when that work ends, the idle wait starts.
+      // Window/plugin startup still never adopts pre-existing runs by itself.
+      const activity = measure()
+      if (insideWindow(settings, new Date(now())) && activity.agents + activity.jobs > 0) {
+        armed = true
+        idleSince = null
+      }
     } else if (clean.action !== undefined && clean.action !== previousAction && countdown !== null && countdown.kind === 'action') {
       // The running countdown belongs to the action the user confirmed; a
       // different action must never inherit that countdown.

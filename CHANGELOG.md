@@ -2,6 +2,11 @@ English | [简体中文](CHANGELOG.zh.md)
 
 # Changelog
 
+## 0.4.3 — 2026-12-22
+
+- Verified against DSH 0.3.0-rc.4: the Host events, live agent/job/session services, authenticated web route, and client slot surfaces still match. Declared `engines.dsh: ^0.3.0-rc.1`.
+- Turning the feature on while sessions or background jobs are already running inside the active window now adopts that work: when it finishes, the idle wait and countdown run normally. Enabling outside the window, a window boundary, and DSH startup still do not adopt pre-existing runs.
+
 ## 0.4.2 — 2026-12-13
 
 - Removed the chevron from the action field so its label is centred without an asymmetric left/right offset.

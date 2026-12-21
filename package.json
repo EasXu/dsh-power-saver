@@ -1,6 +1,6 @@
 {
   "name": "dsh-power-saver",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Shut down, hibernate, or lock this computer once every DeepSeek Harness session and background job has finished.",
   "license": "MIT",
   "author": "EastonXu (https://github.com/EasXu)",
@@ -42,7 +42,8 @@
     "url": "https://github.com/EasXu/dsh-power-saver/issues"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=20",
+    "dsh": "^0.3.0-rc.1"
   },
   "scripts": {
     "test": "node --test test/engine.test.mjs"

@@ -37,7 +37,7 @@
 ## 要求
 
 - 带 `sidebar.footer.action` 槽位的 DSH 版本（当前 Desktop 与 Web 构建）。
-- 推荐 DSH 0.3.0-rc.1 或更新版本（使用鉴权后的 Peer）；旧版本会回退到插件自带的回环/Origin 检查。
+- DSH 0.3.0-rc.1 或更新版本（`engines.dsh: ^0.3.0-rc.1`）。
 - 主要面向 Windows 10/11；macOS 和 Linux 使用尽力而为的系统命令：
   - Windows：`shutdown.exe /s`、`shutdown.exe /h`、`rundll32 user32.dll,LockWorkStation`
   - macOS：`osascript`、`pmset`
@@ -113,7 +113,7 @@ git clone https://github.com/EasXu/dsh-power-saver.git
 - 关机会强制关闭其他程序，包括其中未保存的工作。
 - 休眠需要系统已启用；macOS 上「休眠」对应 `pmset sleepnow`，「锁定」对应显示器睡眠，因为这是最接近的原生命令。
 - 生效时段外不检测、不计时。时段开始时已经在运行的项目不会计入；时段结束时正在进行的倒计时会被取消。
-- 插件启用或 DSH 启动时已经在运行的项目不计入，除非它在时段内开始了新的回合。
+- 若 DSH 启动时已有项目在运行，该项目不计入，除非它在时段内开始了新的回合。若在生效时段内手动开启插件时已有项目在运行，这些项目会计入。
 
 ## 开发
 

@@ -250,3 +250,37 @@ test('a run already active at activation does not arm the scheduler', async () =
   assert.equal(h.engine.status().armed, false)
   assert.equal(h.engine.status().runningAgents, 1)
 })
+
+test('enabling while work is already running inside the window adopts it', async () => {
+  const h = setup({ ...BASE, enabled: false }, { agents: [{ id: 'a1', status: 'running' }] })
+  assert.equal(h.engine.update({ enabled: true }).ok, true)
+  assert.equal(h.engine.status().armed, true)
+
+  await h.engine.tick()
+  assert.equal(h.engine.status().phase, 'armed')
+
+  h.stopWork()
+  await h.engine.tick()
+  assert.equal(h.engine.status().phase, 'waiting-idle')
+  await h.engine.tick()
+  assert.equal(h.engine.status().phase, 'countdown')
+})
+
+test('enabling while work is running outside the window does not adopt it', async () => {
+  const settings = { ...BASE, enabled: false, windowStart: '22:00', windowEnd: '05:00' }
+  const h = setup(settings, { agents: [{ id: 'a1', status: 'running' }], clock: clockAt(12, 0) })
+  assert.equal(h.engine.update({ enabled: true }).ok, true)
+  await h.engine.tick()
+  assert.equal(h.engine.status().phase, 'outside')
+  assert.equal(h.engine.status().armed, false)
+
+  // The same run continues into the window and ends there; it still must not count.
+  h.state.clock = clockAt(22, 5)
+  await h.engine.tick()
+  assert.equal(h.engine.status().armed, false)
+  h.stopWork()
+  await h.engine.tick()
+  await h.engine.tick()
+  assert.equal(h.engine.status().armed, false)
+  assert.notEqual(h.engine.status().lastOutcome, 'countdown-started')
+})
